@@ -1,0 +1,105 @@
+{
+    "fecha":  "2026-11-29T18:45:50",
+    "con_3_nodos":  {
+                        "status":  200,
+                        "nodesUsed":  3,
+                        "treesUsed":  32,
+                        "fromCache":  false,
+                        "topClass":  "Hurto",
+                        "clientMs":  3.442
+                    },
+    "con_2_nodos":  {
+                        "status":  200,
+                        "nodesUsed":  2,
+                        "treesUsed":  21,
+                        "fromCache":  false,
+                        "topClass":  "Hurto",
+                        "clientMs":  2.398
+                    },
+    "health_con_2_nodos":  {
+                               "status":  "degradado",
+                               "time":  "2026-11-29T23:45:52.747774978Z",
+                               "uptimeS":  180.760613907,
+                               "nodesExpected":  3,
+                               "nodesConnected":  2,
+                               "nodes":  [
+                                             "ml-node-1",
+                                             "ml-node-3"
+                                         ],
+                               "model":  {
+                                             "trained":  true,
+                                             "version":  65,
+                                             "trainedAt":  "2026-11-29T23:42:57.717619376Z",
+                                             "totalTrees":  32,
+                                             "nodesReady":  [
+                                                                "ml-node-1",
+                                                                "ml-node-2",
+                                                                "ml-node-3"
+                                                            ],
+                                             "accuracy":  0.49102124576028644,
+                                             "top3Accuracy":  0.8832427034301338,
+                                             "featureSet":  "tb2",
+                                             "mode":  "final",
+                                             "evalYear":  2026,
+                                             "config":  {
+                                                            "maxDepth":  12,
+                                                            "minLeaf":  50,
+                                                            "mtry":  3,
+                                                            "sampleFrac":  0.3,
+                                                            "seed":  42,
+                                                            "classWeight":  "none"
+                                                        }
+                                         },
+                               "storage":  {
+                                               "mode":  "MongoDB + Redis",
+                                               "mongo":  "conectado",
+                                               "redis":  "conectado",
+                                               "database":  "tb2_denuncias",
+                                               "collections":  {
+                                                                   "cluster_metrics":  956,
+                                                                   "impact_reports":  99,
+                                                                   "patrol_recommendations":  5,
+                                                                   "predictions":  10873,
+                                                                   "training_jobs":  118,
+                                                                   "users":  2
+                                                               },
+                                               "cacheKeys":  16
+                                           }
+                           },
+    "segundos_hasta_recuperar":  2.3,
+    "con_3_nodos_recuperado":  {
+                                   "status":  200,
+                                   "nodesUsed":  3,
+                                   "treesUsed":  32,
+                                   "fromCache":  false,
+                                   "topClass":  "Hurto",
+                                   "clientMs":  3.529
+                               },
+    "logs":  [
+                 "ml-node-2-1    | 2026/11/29 23:42:57.054693 nodo ml-node-2 iniciando; coordinador coordinator:9090; dataset /data/DATASET_Denuncias Policiales - Enero 2018 a Septiembre 2026.csv",
+                 "ml-node-2-1    | 2026/11/29 23:42:57.056240 [ml-node-2] registrado en el coordinador coordinator:9090 (16 núcleos)",
+                 "ml-node-2-1    | 2026/11/29 23:42:57.235270 [ml-node-2] inicia entrenamiento v65: shard 2/3, 11 árboles, variables tb2, años 2018-2025",
+                 "ml-node-2-1    | 2026/11/29 23:42:57.715403 [ml-node-2] entrenado v65: shard 2/3, 607778 denuncias, 11 árboles con 16 goroutines en 109.1 ms",
+                 "ml-node-2-1    | 2026/11/29 23:45:37.801890 nodo ml-node-2 detenido",
+                 "ml-node-2-1    | 2026/11/29 23:45:43.922409 nodo ml-node-2 iniciando; coordinador coordinator:9090; dataset /data/DATASET_Denuncias Policiales - Enero 2018 a Septiembre 2026.csv",
+                 "ml-node-2-1    | 2026/11/29 23:45:43.924407 [ml-node-2] registrado en el coordinador coordinator:9090 (16 núcleos)",
+                 "ml-node-2-1    | 2026/11/29 23:45:43.924742 [ml-node-2] inicia entrenamiento v65: shard 2/3, 11 árboles, variables tb2, años 2018-2025",
+                 "ml-node-2-1    | 2026/11/29 23:45:44.226474 [ml-node-2] entrenado v65: shard 2/3, 607778 denuncias, 11 árboles con 16 goroutines en 48.9 ms",
+                 "ml-node-2-1    | 2026/11/29 23:45:52.561937 nodo ml-node-2 detenido",
+                 "ml-node-2-1    | 2026/11/29 23:45:53.057866 nodo ml-node-2 iniciando; coordinador coordinator:9090; dataset /data/DATASET_Denuncias Policiales - Enero 2018 a Septiembre 2026.csv",
+                 "ml-node-2-1    | 2026/11/29 23:45:53.059550 [ml-node-2] registrado en el coordinador coordinator:9090 (16 núcleos)",
+                 "ml-node-2-1    | 2026/11/29 23:45:53.059836 [ml-node-2] inicia entrenamiento v65: shard 2/3, 11 árboles, variables tb2, años 2018-2025",
+                 "coordinator-1  | 2026/11/29 23:42:56.868407 nodo ml-node-3 registrado desde 172.19.0.3:41194",
+                 "coordinator-1  | 2026/11/29 23:42:57.056299 nodo ml-node-2 registrado desde 172.19.0.4:54512",
+                 "coordinator-1  | 2026/11/29 23:42:57.234905 nodo ml-node-1 registrado desde 172.19.0.5:60720",
+                 "ml-node-2-1    | 2026/11/29 23:45:53.352228 [ml-node-2] entrenado v65: shard 2/3, 607778 denuncias, 11 árboles con 16 goroutines en 50.5 ms",
+                 "coordinator-1  | 2026/11/29 23:45:37.801951 nodo ml-node-2 desconectado",
+                 "coordinator-1  | 2026/11/29 23:45:43.924460 nodo ml-node-2 registrado desde 172.19.0.4:53302",
+                 "coordinator-1  | 2026/11/29 23:45:43.924570 reentrenando ml-node-2 (versión 65, shard 2/3, 11 árboles)",
+                 "coordinator-1  | 2026/11/29 23:45:44.226631 ml-node-2 listo de nuevo con la versión 65",
+                 "coordinator-1  | 2026/11/29 23:45:52.561985 nodo ml-node-2 desconectado",
+                 "coordinator-1  | 2026/11/29 23:45:53.059598 nodo ml-node-2 registrado desde 172.19.0.4:57558",
+                 "coordinator-1  | 2026/11/29 23:45:53.059680 reentrenando ml-node-2 (versión 65, shard 2/3, 11 árboles)",
+                 "coordinator-1  | 2026/11/29 23:45:53.352370 ml-node-2 listo de nuevo con la versión 65"
+             ]
+}
