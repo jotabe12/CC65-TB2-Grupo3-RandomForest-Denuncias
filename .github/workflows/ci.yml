@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tb2:
+    name: TB2 · go vet + go test -race
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: tb2
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: tb2/go.mod
+          cache-dependency-path: tb2/go.sum
+
+      # Igual que scripts/01_levantar.ps1: el CSV está versionado en la raíz y
+      # tb2/data/*.csv está en .gitignore. Sin esta copia, los tests de
+      # internal/dataset e internal/api se saltan.
+      - name: Copiar el dataset a tb2/data
+        run: cp "../DATASET_Denuncias Policiales - Enero 2018 a Septiembre 2026.csv" data/
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: go test -race
+        run: go test -race -count=1 -timeout 20m ./...
