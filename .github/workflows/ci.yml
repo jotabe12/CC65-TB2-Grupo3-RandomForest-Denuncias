@@ -36,3 +36,24 @@ jobs:
 
       - name: go test -race
         run: go test -race -count=1 -timeout 20m ./...
+
+  pc4:
+    name: PC4 · go vet + go test -race
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: pc4-mejora
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: pc4-mejora/go.mod
+          cache-dependency-path: pc4-mejora/go.sum
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: go test -race
+        run: go test -race -count=1 -timeout 20m ./...
