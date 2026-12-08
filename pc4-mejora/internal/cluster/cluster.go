@@ -62,8 +62,9 @@ type Coordinator struct {
 	// conns guarda toda conexión aceptada (también las que aún no se registran) y
 	// wg cuenta la goroutine aceptadora y las de cada conexión: Close cierra todas y
 	// espera a que terminen, así ninguna sigue viva (ni escribe logs) tras el cierre.
-	conns map[net.Conn]struct{}
-	wg    sync.WaitGroup
+	conns  map[net.Conn]struct{}
+	wg     sync.WaitGroup
+	closed bool // lo pone Close bajo c.mu: la aceptadora ya no registra conexiones nuevas
 
 	// OnRegister se invoca (en otra goroutine) cuando un nodo se registra.
 	OnRegister func(id string, stats protocol.NodeStats)
@@ -93,9 +94,14 @@ func (c *Coordinator) Listen(addr string) (net.Addr, error) {
 				continue
 			}
 			c.mu.Lock()
+			if c.closed { // Close ya recorrió c.conns: esta conexión llegó tarde
+				c.mu.Unlock()
+				conn.Close()
+				return
+			}
 			c.conns[conn] = struct{}{}
+			c.wg.Add(1) // bajo c.mu: Close no puede estar entre su Unlock y wg.Wait sin verla
 			c.mu.Unlock()
-			c.wg.Add(1) // la aceptadora sigue contada: Add nunca ocurre con el contador en cero
 			go func() {
 				defer c.wg.Done()
 				defer func() {
@@ -117,6 +123,7 @@ func (c *Coordinator) Close() {
 		c.ln.Close()
 	}
 	c.mu.Lock()
+	c.closed = true
 	for _, n := range c.nodes {
 		n.close()
 	}
